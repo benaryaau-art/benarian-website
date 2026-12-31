@@ -111,6 +111,7 @@ export default {
 
     let html = await response.text();
     html = html.replaceAll("assets/canonical-footer.js?v=20260725a", "assets/canonical-footer.js?v=20261025-hotel-menu");
+    html = html.replace(/assets\/canonical-footer-hotel-menu\.js(?:\?v=[^"\'\s]*)?/g, "assets/canonical-footer-hotel-menu.js?v=20261231-consulting");
     const isHome = url.pathname === "/" || url.pathname === "/index.html";
     if (isHome && !html.includes("assets/site-fixes.js")) {
       html = html.replace(

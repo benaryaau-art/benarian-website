@@ -1,5 +1,6 @@
 (() => {
   const NAV_ITEMS = [
+    ['hotel-consulting.html','HOTEL CONSULTING'],
     ['destinations.html','DESTINATIONS'],
     ['hotels.html','HOTELS'],
     ['hotel-performance','HOTEL ANALYSIS'],
@@ -25,7 +26,7 @@
         </a>
         <p class="bf3-talk">Talk to our team or Ben Tafreshi</p>
       </div>
-      <div class="bf3-column"><strong>Company</strong><a href="about.html">About Us</a><a href="experiences.html">Our Services</a><a href="contact.html">Concierge</a></div>
+      <div class="bf3-column"><strong>Company</strong><a href="hotel-consulting.html">Hotel Consulting</a><a href="about.html">About Us</a><a href="experiences.html">Our Services</a><a href="contact.html">Concierge</a></div>
       <div class="bf3-column"><strong>Support</strong><a href="contact.html">FAQ</a><a href="privacy-policy.html">Privacy Policy</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a><a href="terms-and-conditions.html">Terms & Conditions</a></div>
       <div class="bf3-column"><strong>Follow Us</strong><a href="https://www.instagram.com/benarianhotels" target="_blank" rel="noopener">Instagram</a><a href="mailto:info@benarian.com">Email</a></div>
       <p class="bf3-copyright">© 2026 BENARIAN Pty Ltd. All rights reserved.</p>
@@ -40,6 +41,8 @@
     .header .brand-lockup .brand-copy small{margin-top:7px!important;color:#b9872c!important;font:700 7px/1.2 Inter,Arial,sans-serif!important;letter-spacing:1.25px!important;white-space:nowrap!important}
     .header .nav{min-height:42px!important}
     .header .nav a{flex:0 0 auto!important}
+    @media(min-width:901px){.header .nav{flex-wrap:wrap;row-gap:3px!important}}
+    .header .nav > a[href="hotel-consulting.html"]{background:#a97825!important;color:white!important;font-weight:700!important;border-radius:3px;padding:0 8px!important;min-height:30px;align-content:center}.header .nav > a[href="hotel-consulting.html"]:hover,.header .nav > a[href="hotel-consulting.html"]:focus-visible{background:#775115!important} 
     .header .nav .nav-dropdown{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
     .header .nav .nav-dropdown-link{display:inline-flex;align-items:center;color:inherit;font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap}.header .nav .nav-dropdown-toggle{display:inline-flex;align-items:center;justify-content:center;padding:0 4px;border:0;background:transparent;color:inherit;font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap;cursor:pointer}
     .header .nav .nav-dropdown-toggle:hover,.header .nav .nav-dropdown-toggle.current{color:#b9872c!important}
@@ -79,7 +82,8 @@
   function installSeoMeta(){
     const page=normalPage(location.pathname);
     const pages={
-      index:{title:'BENARIAN | Luxury Travel & Hospitality',description:'Discover curated luxury hotels, destinations, flights, wellness retreats and exceptional travel experiences with BENARIAN.',label:'Home'},
+      index:{title:'BENARIAN | Hotel Consulting & Luxury Travel',description:'Independent hotel consulting, performance analysis and curated luxury travel experiences with BENARIAN.',label:'Home'},
+      'hotel-consulting':{title:'Hotel Consulting | BENARIAN',description:'Independent hotel operations advice with Ben Tafreshi. Request a free 30-minute call or a full hotel performance report for AUD 495.',label:'Hotel Consulting'},
       'hotel-performance':{title:'Hotel Performance Analyzer | BENARIAN',description:'Review hotel revenue, costs and operating performance with the BENARIAN Hotel Performance Analyzer.',label:'Hotel Analysis'},'hotel-operations-book':{title:'Hotel Operations Book | BENARIAN',description:'Hotel operations knowledge and practical management guidance from BENARIAN.',label:'Hotel Operations Book'},hotels:{title:'Luxury Hotels & Resorts | BENARIAN',description:'Explore handpicked luxury hotels and resorts with live partner rates, destination inspiration and personalised BENARIAN travel assistance.',label:'Hotels'},
       destinations:{title:'Luxury Travel Destinations | BENARIAN',description:'Discover BENARIAN luxury destinations including Bali, Phuket, the Maldives, Dubai and selected Persian experiences.',label:'Destinations'},
       bali:{title:'Luxury Bali Travel Guide | BENARIAN',description:'Plan a refined Bali escape with selected hotels, resorts, dining, wellness and experiences curated by BENARIAN.',label:'Bali'},
@@ -90,7 +94,7 @@
       'visa-guide':{title:'Visa Guide | BENARIAN',description:'Practical visa information and travel planning guidance for selected BENARIAN destinations.',label:'Visa Guide'},
       'travel-guides':{title:'Luxury Travel Guides | BENARIAN',description:'Read curated destination guides, hotel inspiration and practical luxury travel advice from BENARIAN.',label:'Travel Guides'},
       about:{title:'About BENARIAN | Luxury Travel & Hospitality',description:'Learn about BENARIAN, founded by hotel executive Ben Tafreshi to connect travellers with refined hotels and memorable journeys.',label:'About Us'},
-      contact:{title:'Contact BENARIAN | Luxury Travel Concierge',description:'Contact BENARIAN for personalised assistance with hotels, destinations and luxury travel planning.',label:'Contact'},
+      contact:{title:'Contact BENARIAN | Hotel Consulting & Travel Concierge',description:'Contact BENARIAN for hotel consulting, performance reviews, hotels, destinations and luxury travel planning.',label:'Contact'},
       'brand-story':{title:'The BENARIAN Story | Luxury Travel & Hospitality',description:'Discover the story, purpose and hospitality experience behind the BENARIAN luxury travel brand.',label:'Brand Story'},
       privacy:{title:'Privacy Policy | BENARIAN',description:'Read the BENARIAN privacy policy and information about how website data is handled.',label:'Privacy Policy'},
       'privacy-policy':{title:'Privacy Policy | BENARIAN',description:'Read the BENARIAN privacy policy and information about how website data is handled.',label:'Privacy Policy'},
@@ -121,7 +125,7 @@
     let canonical=document.head.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}canonical.href=canonicalUrl;
     let schema=document.getElementById('benarian-structured-data');if(!schema){schema=document.createElement('script');schema.type='application/ld+json';schema.id='benarian-structured-data';document.head.appendChild(schema)}
     const graph=[
-      {'@type':['Organization','TravelAgency'],'@id':'https://benarian.com/#organization','name':'BENARIAN','alternateName':'BENARIAN Luxury Travel & Hospitality','url':'https://benarian.com/','logo':{'@type':'ImageObject','@id':'https://benarian.com/#logo','url':imageUrl,'contentUrl':imageUrl,'width':512,'height':512,'caption':'BENARIAN'},'image':{'@id':'https://benarian.com/#logo'},'description':'Luxury travel and hospitality platform curating hotels, destinations and memorable travel experiences.','email':'info@benarian.com','founder':{'@type':'Person','name':'Ben Tafreshi','url':'https://benarian.com/about.html'},'sameAs':['https://www.instagram.com/benarianhotels'],'contactPoint':{'@type':'ContactPoint','contactType':'customer support','availableLanguage':['English','Persian'],'url':'https://benarian.com/contact.html'}},
+      {'@type':['Organization','TravelAgency'],'@id':'https://benarian.com/#organization','name':'BENARIAN','alternateName':'BENARIAN Luxury Travel & Hospitality','url':'https://benarian.com/','logo':{'@type':'ImageObject','@id':'https://benarian.com/#logo','url':imageUrl,'contentUrl':imageUrl,'width':512,'height':512,'caption':'BENARIAN'},'image':{'@id':'https://benarian.com/#logo'},'description':'Hotel operations consulting, performance analysis and curated luxury travel experiences.','email':'info@benarian.com','founder':{'@type':'Person','name':'Ben Tafreshi','url':'https://benarian.com/about.html'},'sameAs':['https://www.instagram.com/benarianhotels'],'contactPoint':{'@type':'ContactPoint','contactType':'customer support','availableLanguage':['English','Persian'],'url':'https://benarian.com/contact.html'}},
       {'@type':'WebSite','@id':'https://benarian.com/#website','url':'https://benarian.com/','name':'BENARIAN','alternateName':'BENARIAN Luxury Travel & Hospitality','publisher':{'@id':'https://benarian.com/#organization'},'inLanguage':['en','fa']},
       {'@type':'WebPage','@id':`${canonicalUrl}#webpage`,'url':canonicalUrl,'name':data.title,'isPartOf':{'@id':'https://benarian.com/#website'},'about':{'@id':'https://benarian.com/#organization'},'primaryImageOfPage':{'@id':'https://benarian.com/#logo'},'description':data.description,'inLanguage':'en'}
     ];
